@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALFA STOR | جاري التحويل</title>
+<meta name="description" content="ALFA STOR — Products Digital">
+<meta property="og:title" content="ALFA STOR — Products Digital">
+<meta property="og:description" content="اضغط للمتابعة إلى الصفحة المطلوبة">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script>
+  /* ===== الروابط: أضف أي رابط جديد هنا فقط ===== */
+  const LINKS = {
+    "setup": "https://intro.abs-media.com/22922?lang=ar"
+    // مثال لإضافة رابط ثاني:
+    // "offer": "https://example.com"
+  };
+  const HOME = "https://alfastor1.com";
+  const DELAY = 2500; // مدة الانتظار بالملي ثانية
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    background: radial-gradient(ellipse at top left, #1d1238 0%, #0a0b14 55%);
+    color: #fff; overflow: hidden;
+  }
+  .glow {
+    position: fixed; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,.28), transparent 70%);
+    filter: blur(40px); animation: float 6s ease-in-out infinite;
+  }
+  .glow.a { top: -120px; right: -120px; }
+  .glow.b { bottom: -140px; left: -140px; animation-delay: -3s;
+    background: radial-gradient(circle, rgba(37,78,180,.28), transparent 70%); }
+  @keyframes float { 50% { transform: translateY(30px) scale(1.08); } }
+
+  .card {
+    position: relative; z-index: 1;
+    width: min(92vw, 420px); padding: 44px 30px 34px;
+    text-align: center; border-radius: 26px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(110,90,255,.22);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    animation: rise .7s ease-out both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+  .logo {
+    font-size: 40px; font-weight: 900; letter-spacing: 4px;
+    background: linear-gradient(90deg, #2f4fb8, #8b2cf0, #e9e4ff, #2f4fb8);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 4s linear infinite; direction: ltr;
+  }
+  @keyframes shine { to { background-position: 300% 0; } }
+  .sub { margin-top: 4px; font-size: 13px; letter-spacing: 3px; color: #8fb4ff; direction: ltr; }
+
+  .ring { width: 74px; height: 74px; margin: 34px auto 26px; position: relative; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 4; }
+  .ring .bg { stroke: rgba(255,255,255,.08); }
+  .ring .fg { stroke: url(#grad); stroke-linecap: round;
+    stroke-dasharray: 214; stroke-dashoffset: 214; }
+  .ring .dot { position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 22px; font-weight: 700; color: #b9a6ff; }
+
+  .msg { font-size: 19px; font-weight: 700; }
+  .hint { margin-top: 8px; font-size: 14px; color: #8fb4ff; }
+  .btn {
+    display: inline-block; margin-top: 26px; padding: 12px 28px;
+    border-radius: 14px; text-decoration: none; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, #2a55b8, #1d3f8f);
+    box-shadow: 0 8px 24px rgba(42,85,184,.4); transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .foot { margin-top: 24px; font-size: 12px; color: #6f6a88; }
+  .foot a { color: #8fb4ff; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="glow a"></div><div class="glow b"></div>
+
+  <main class="card">
+    <div class="logo">ALFA STOR</div>
+    <div class="sub">PRODUCTS DIGITAL</div>
+
+    <div class="ring">
+      <svg width="74" height="74"><defs><linearGradient id="grad"><stop offset="0" stop-color="#2f4fb8"/><stop offset="1" stop-color="#8b2cf0"/></linearGradient></defs><circle class="bg" cx="37" cy="37" r="34"/><circle class="fg" id="fg" cx="37" cy="37" r="34"/></svg>
+      <div class="dot" id="count"></div>
+    </div>
+
+    <div class="msg" id="msg">جاري تحويلك…</div>
+    <div class="hint">لحظات وتنتقل للصفحة المطلوبة</div>
+
+    <a class="btn" id="go" href="#">انتقل الآن</a>
+
+    <div class="foot">© <a href="https://alfastor1.com">alfastor1.com</a></div>
+  </main>
+
+<script>
+  const slug = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+  const target = LINKS[slug];
+  const dest = target || HOME;
+
+  if (!target && slug) {
+    document.getElementById("msg").textContent = "الرابط غير موجود";
+    document.querySelector(".hint").textContent = "بنحوّلك للمتجر";
+  }
+  document.getElementById("go").href = dest;
+
+  // عداد + دائرة متحركة
+  const fg = document.getElementById("fg"), count = document.getElementById("count");
+  const start = performance.now();
+  (function tick(now) {
+    const p = Math.min((now - start) / DELAY, 1);
+    fg.style.strokeDashoffset = 214 * (1 - p);
+    count.textContent = Math.ceil((DELAY - (now - start)) / 1000) || "✓";
+    if (p < 1) requestAnimationFrame(tick);
+    else location.replace(dest);
+  })(start);
+</script>
+</body>
+</html>
